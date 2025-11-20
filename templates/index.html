@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QISMIC | Quantum Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QISMIC</h1>
+            <p class="subtitle">Quantum-Integrated Stochastic Model for Intelligence & Creativity</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <input type="text" id="userInput" placeholder="Inject thought vector..." autocomplete="off">
+                <button id="processBtn">Process</button>
+            </div>
+
+            <div class="output-section">
+                <div class="status-panel">
+                    <div class="status-item">
+                        <span class="label">Quantum State:</span>
+                        <span id="qState" class="value">IDLE</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Coherence:</span>
+                        <span id="qCoherence" class="value">100%</span>
+                    </div>
+                </div>
+                <div class="response-box">
+                    <p id="responseText" class="placeholder">Awaiting quantum collapse...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>System Status: ONLINE | Node: Alpha-1</p>
+        </footer>
+    </div>
+
+    <script>
+        const processBtn = document.getElementById('processBtn');
+        const userInput = document.getElementById('userInput');
+        const qState = document.getElementById('qState');
+        const qCoherence = document.getElementById('qCoherence');
+        const responseText = document.getElementById('responseText');
+
+        processBtn.addEventListener('click', async () => {
+            const input = userInput.value;
+            if (!input) return;
+
+            responseText.textContent = "Processing quantum field...";
+            responseText.classList.add('pulsing');
+            
+            try {
+                const response = await fetch('/api/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ input })
+                });
+                
+                const data = await response.json();
+                
+                qState.textContent = data.quantum_state.state;
+                qCoherence.textContent = (data.quantum_state.coherence * 100).toFixed(2) + '%';
+                responseText.textContent = data.response;
+                responseText.classList.remove('pulsing');
+                responseText.classList.remove('placeholder');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                responseText.textContent = "Quantum decoherence detected. Try again.";
+                responseText.classList.remove('pulsing');
+            }
+        });
+    </script>
+</body>
+</html>
